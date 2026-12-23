@@ -1,5 +1,19 @@
 #!/bin/bash
 
-FULL_PACKAGE=$(dnf repoquery --arch=x86_64,noarch --qf "%{name}\n" | fzf)
-PACKAGE=$(echo $FULL_PACKAGE | awk '{print $1}')
-sudo dnf install "${PACKAGE}"
+ARCHITECTURE=$(uname -m)
+
+FULL_PACKAGE=$(
+	dnf repoquery \
+        --arch="$ARCHITECTURE,noarch" \
+        --qf "%{name}\n" |
+	fzf \
+        --height=100% \
+        --border \
+        --header="" \
+        --preview="dnf -q repoquery --arch='$ARCHITECTURE,noarch' --qf '%{description}' {}" \
+        --preview-window="right:80%:wrap"
+)
+
+if [[ -n "$FULL_PACKAGE" ]]; then
+	sudo dnf install "$FULL_PACKAGE"
+fi
