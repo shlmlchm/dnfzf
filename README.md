@@ -1,2 +1,2 @@
-#dnfzf
+# dnfzf
 Fuzzy search for RPM packages.
