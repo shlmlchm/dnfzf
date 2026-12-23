@@ -1,0 +1,5 @@
+#!/bin/bash
+
+FULL_PACKAGE=$(dnf repoquery --arch=x86_64,noarch --qf "%{name}\n" | fzf)
+PACKAGE=$(echo $FULL_PACKAGE | awk '{print $1}')
+sudo dnf install "${PACKAGE}"
