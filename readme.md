@@ -6,4 +6,4 @@ Fuzzy search for RPM packages.
 Requires fzf.
 
 # Install
-```bash sudo mv dnfzf /usr/local/bin/```
+```sudo mv dnfzf /usr/local/bin/```
